@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Weather App</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="weather-container">
+
+    <div class="weather-card">
+
+      <h1>Weather App</h1>
+
+      <div class="search-box">
+        <input type="text" id="city" placeholder="Enter city name">
+        <button onclick="getWeather()">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+
+      <div class="weather-info">
+
+        <h2 id="cityName">City Name</h2>
+
+        <img id="weatherIcon" src="" alt="">
+
+        <h1 id="temperature">0°C</h1>
+
+        <h3 id="condition">Condition</h3>
+
+        <div class="details">
+
+          <div class="detail-box">
+            <i class="bi bi-droplet-half"></i>
+            <p id="humidity">Humidity</p>
+          </div>
+
+          <div class="detail-box">
+            <i class="bi bi-wind"></i>
+            <p id="wind">Wind Speed</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+</body>
+
+<script>
+async function getWeather() {
+
+    const city = document.getElementById("city").value;
+
+    if(city === ""){
+        alert("Please enter a city name");
+        return;
+    }
+
+    const url = `https://wttr.in/${city}?format=j1`;
+
+    try{
+
+        const response = await fetch(url);
+
+        const data = await response.json();
+
+        console.log(data);
+
+        // Location
+        document.getElementById("cityName").innerHTML =
+        city;
+
+        // Temperature
+        document.getElementById("temperature").innerHTML =
+        `${data.current_condition[0].temp_C}°C`;
+
+        // Condition
+        document.getElementById("condition").innerHTML =
+        data.current_condition[0].weatherDesc[0].value;
+
+        // Humidity
+        document.getElementById("humidity").innerHTML =
+        `Humidity: ${data.current_condition[0].humidity}%`;
+
+        // Wind Speed
+        document.getElementById("wind").innerHTML =
+        `Wind: ${data.current_condition[0].windspeedKmph} km/h`;
+
+        // Weather Icon
+        document.getElementById("weatherIcon").src =
+        data.current_condition[0].weatherIconUrl[0].value;
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Something went wrong");
+
+    }
+}
+</script>
+</html>
